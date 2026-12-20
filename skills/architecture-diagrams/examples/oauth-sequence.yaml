@@ -1,0 +1,28 @@
+# Sequence diagram: OAuth sign-in with PKCE. Lifelines carry brand icons in their headers;
+# messages are listed in order and stacked automatically (messageGap). A label that would sit on a
+# lifeline it skips over is moved with labelAt.
+canvas: {width: 1360, height: 800}
+title: Sign-in with OAuth (authorization code + PKCE)
+subtitle: Browser, Next.js app, Auth0 and Postgres; calls solid, responses dashed
+credits: "Logos: Simple Icons (CC0)"
+messageGap: 48
+
+elements:
+  - {id: browser, type: lifeline, label: Browser, icon: simpleicons:googlechrome, x: 120, y: 104, w: 160, h: 600}
+  - {id: app, type: lifeline, label: Next.js app, icon: simpleicons:nextdotjs, x: 440, y: 104, w: 160, h: 600}
+  - {id: auth0, type: lifeline, label: Auth0, icon: simpleicons:auth0, x: 760, y: 104, w: 160, h: 600}
+  - {id: db, type: lifeline, label: Postgres, icon: simpleicons:postgresql, x: 1080, y: 104, w: 160, h: 600}
+
+messages:
+  - {from: browser, to: app, label: GET /login}
+  - {from: app, to: browser, kind: return, label: 302 to Auth0 + code challenge}
+  - {from: browser, to: auth0, label: authorize (PKCE), labelAt: [680, 267]}
+  - {from: auth0, to: browser, kind: return, label: redirect with code, labelAt: [680, 315]}
+  - {from: browser, to: app, label: "GET /callback?code"}
+  - {from: app, to: auth0, label: exchange code + verifier}
+  - {from: auth0, to: app, kind: return, label: ID + access tokens}
+  - {from: app, to: db, label: upsert user, labelAt: [1000, 510]}
+  - {from: app, to: app, label: create session}
+  - {from: app, to: browser, kind: return, label: Set-Cookie session}
+
+legend: {x: 40, y: 712, labels: {data: Call, return: Response}}

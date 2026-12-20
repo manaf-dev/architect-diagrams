@@ -22,6 +22,7 @@ For a wrong or missing icon, include the output of
 
    ```bash
    cd skills/architecture-diagrams
+   python scripts/doctor.py --offline
    for spec in examples/*.yaml; do python scripts/archdiagram.py "$spec" --out-dir /tmp/out; done
    ```
 
@@ -48,6 +49,8 @@ Examples live in `skills/architecture-diagrams/examples/` and double as starting
 
 - Keep them to Python 3.10+ and the standard library. PyYAML is the only optional extra.
 - Keep the agent workflow in `SKILL.md` in step with any change to a script's commands or options.
+- New lint rules get a stable kebab-case `code` and a one-line `fix`; list them in `references/spec-format.md`
+  and, if agents will meet them often, in the lint table of `SKILL.md`.
 
 ## Icons and licensing
 
