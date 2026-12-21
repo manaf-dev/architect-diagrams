@@ -120,6 +120,17 @@ To hear about new versions, use **Watch → Custom → Releases** on this repo.
 
 ![Checkout flowchart with swimlanes and decisions](docs/gallery/checkout-flowchart.svg)
 
+**Style options.** Same example specs with one line added: `sketch: true`, `theme: dark`
+(the black Next.js logo recoloured with `simpleicons:nextdotjs#FFFFFF`) and `animate: true`.
+
+| Hand-drawn sketch | Dark theme |
+|---|---|
+| ![AWS serverless architecture in the hand-drawn sketch style](docs/gallery/aws-serverless-sketch.png) | ![OAuth sign-in sequence in the dark theme](docs/gallery/oauth-sequence-dark.svg) |
+
+Animated data flow (the edges move; still for viewers who ask for reduced motion):
+
+![Microsoft Fabric medallion platform with animated edges](docs/gallery/fabric-medallion-animated.svg)
+
 The specs behind every gallery image are in
 [`skills/architecture-diagrams/examples/`](skills/architecture-diagrams/examples/).
 
