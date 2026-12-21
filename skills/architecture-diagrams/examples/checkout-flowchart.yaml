@@ -1,0 +1,31 @@
+# Flowchart with swimlanes: who does what during checkout, with the two decision points.
+# Lanes run left to right; the happy path stays on the middle and bottom lanes and ends top right.
+canvas: {width: 1440, height: 640}
+title: Checkout flow
+subtitle: Swimlanes for customer, web app and payments; decisions as diamonds
+legend: false
+
+elements:
+  - {id: lane_customer, type: lane, label: Customer, x: 40, y: 96, w: 1360, h: 168}
+  - {id: lane_app, type: lane, label: Web app, x: 40, y: 264, w: 1360, h: 168}
+  - {id: lane_pay, type: lane, label: Payments, x: 40, y: 432, w: 1360, h: 168}
+
+  - {id: start, type: terminal, label: Start checkout, x: 120, y: 156, w: 144, h: 48}
+  - {id: validate, type: box, label: ["Validate cart", "stock and prices"], x: 304, y: 320, w: 160, h: 56}
+  - {id: in_stock, type: decision, label: "In stock?", x: 536, y: 304, w: 128, h: 88}
+  - {id: alternatives, type: box, label: ["Show alternatives", "out-of-stock items"], x: 512, y: 152, w: 176, h: 56}
+  - {id: charge, type: box, label: ["Charge card", "payments API"], x: 744, y: 488, w: 160, h: 56}
+  - {id: paid, type: decision, label: "Paid?", x: 984, y: 472, w: 128, h: 88}
+  - {id: declined, type: terminal, label: Payment declined, x: 968, y: 156, w: 160, h: 48}
+  - {id: confirm, type: box, label: ["Create order", "send confirmation"], x: 1192, y: 320, w: 160, h: 56}
+  - {id: done, type: terminal, label: Order placed, x: 1192, y: 156, w: 160, h: 48}
+
+edges:
+  - {from: start, to: validate, fromSide: bottom, toSide: left}
+  - {from: validate, to: in_stock}
+  - {from: in_stock, to: alternatives, label: "no", labelAt: [620, 240]}
+  - {from: in_stock, to: charge, fromSide: right, toSide: top, label: "yes"}
+  - {from: charge, to: paid}
+  - {from: paid, to: declined, label: "no", labelAt: [1064, 416]}
+  - {from: paid, to: confirm, fromSide: right, toSide: bottom, label: "yes"}
+  - {from: confirm, to: done}

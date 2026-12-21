@@ -1,0 +1,75 @@
+# Entity-relationship diagram: tables with every column, keys marked, crow's-foot cardinality.
+# Relationship lines attach to the key rows they join (fromRow / toRow), so the reader sees which column links.
+canvas: {width: 1520, height: 600}
+title: Orders schema
+subtitle: "PostgreSQL · PK / FK / UK marked · crow's-foot cardinality"
+
+elements:
+  - id: customer
+    type: entity
+    label: customer
+    x: 80
+    y: 128
+    w: 240
+    columns:
+      - id uuid PK
+      - email text UK
+      - name text
+      - created_at timestamptz
+
+  - id: orders
+    type: entity
+    label: orders
+    x: 480
+    y: 128
+    w: 256
+    columns:
+      - id uuid PK
+      - customer_id uuid FK
+      - status order_status
+      - total_cents int
+      - placed_at timestamptz
+
+  - id: order_item
+    type: entity
+    label: order_item
+    x: 880
+    y: 128
+    w: 256
+    columns:
+      - id uuid PK
+      - order_id uuid FK
+      - product_id uuid FK
+      - quantity int
+      - unit_cents int
+
+  - id: product
+    type: entity
+    label: product
+    x: 1240
+    y: 128
+    w: 224
+    columns:
+      - id uuid PK
+      - sku text UK
+      - name text
+      - price_cents int
+
+  - id: payment
+    type: entity
+    label: payment
+    x: 480
+    y: 400
+    w: 256
+    columns:
+      - id uuid PK
+      - order_id uuid FK
+      - provider text
+      - status payment_status
+      - amount_cents int
+
+edges:
+  - {from: customer, to: orders, fromRow: id, toRow: customer_id, cardinality: [one, zero-or-many], label: places}
+  - {from: orders, to: order_item, fromRow: id, toRow: order_id, cardinality: [one, one-or-many], label: contains}
+  - {from: product, to: order_item, fromRow: id, toRow: product_id, cardinality: [one, zero-or-many]}
+  - {from: orders, to: payment, fromSide: bottom, toSide: top, cardinality: [one, zero-or-many], label: paid by}

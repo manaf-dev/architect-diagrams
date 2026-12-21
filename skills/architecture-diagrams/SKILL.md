@@ -1,6 +1,6 @@
 ---
 name: architecture-diagrams
-description: Design and render professional, icon-accurate architecture diagrams — cloud (AWS, Azure, GCP), Kubernetes, data platforms (Microsoft Fabric, Power BI, Databricks, Snowflake), SaaS and on-prem — as an editable draw.io file plus an SVG/PNG ready for READMEs, docs and slides. Uses real vendor icons (never guessed), a planned grid layout, automatic layout linting and a render-and-look loop. Use this whenever the user asks to draw, design, diagram or visualise an architecture, solution design, system/infrastructure/data-platform/pipeline/deployment/network topology, "reference architecture", "architecture for the README", or wants a diagram with AWS/Azure/GCP/Fabric/vendor icons — even if they don't mention draw.io. Prefer it over generic diagram skills whenever vendor icons or a polished architecture picture are involved; for flowcharts, UML, ER or academic figures without vendor icons, a general-purpose diagram tool fits better.
+description: Design and render professional, icon-accurate architecture diagrams — cloud (AWS, Azure, GCP), Kubernetes, data platforms (Microsoft Fabric, Power BI, Databricks, Snowflake), SaaS and on-prem — as an editable draw.io file plus an SVG/PNG ready for READMEs, docs and slides. Uses real vendor icons (never guessed), a planned grid layout, automatic layout linting and a render-and-look loop. Use this whenever the user asks to draw, design, diagram or visualise an architecture, solution design, system/infrastructure/data-platform/pipeline/deployment/network topology, "reference architecture", "architecture for the README", or wants a diagram with AWS/Azure/GCP/Fabric/vendor icons — even if they don't mention draw.io. Prefer it over generic diagram skills whenever vendor icons or a polished architecture picture are involved. Also draws flowcharts with swimlanes and decisions, sequence diagrams (lifelines can carry product icons) and entity-relationship diagrams with crow's-foot cardinality, in the same style and with the same lint; use it when the user asks for a flowchart, process flow, sequence diagram, request flow or ERD/database schema diagram. For other UML (class, state) or academic figures, a general-purpose diagram tool fits better.
 license: MIT (bundled icon catalogs and icons keep their own licences - see THIRD_PARTY_NOTICES.md next to this file)
 compatibility: Needs Python 3.10+ and a shell to run its scripts (Claude Code, Codex, Cursor, Gemini CLI and similar agents); PyYAML for YAML specs; Edge/Chrome/Chromium for PNG previews; draw.io Desktop or internet access to render native AWS/Kubernetes stencils.
 ---
@@ -24,9 +24,26 @@ They need Python 3.10+; YAML specs need PyYAML (`pip install pyyaml`) — or wri
 Edge/Chrome/Chromium (headless) and, for native stencils, either draw.io Desktop or network access to
 viewer.diagrams.net.
 
+On a machine you haven't used the skill on yet, or when a build or render fails for no clear reason, run
+`python ${CLAUDE_SKILL_DIR}/scripts/doctor.py` first. It checks Python, PyYAML, the browser, draw.io Desktop,
+the icon cache and the icon hosts, and prints a fix for each problem (`--offline` skips the network,
+`--json` for machine-readable output).
+
 ## Workflow
 
-### 1. Model the system before drawing
+### 1. Pick the diagram type, then model the system
+
+| The user wants to show | Diagram | Built from |
+|---|---|---|
+| components, boundaries and how data/requests move between them | **architecture** | `group`, `zone`, `icon`, `box` + edges |
+| a process with steps, questions and who does what | **flowchart** | `lane`, `terminal`, `box`, `decision` + edges |
+| one interaction over time: who calls whom, in what order | **sequence** | `lifeline` + `messages` |
+| tables, columns, keys and how they relate | **ER diagram** | `entity` + edges with `cardinality` |
+
+One request can need two (an architecture overview plus a sequence for its trickiest flow): make two
+diagrams rather than one crowded one. The rest of this section is about architecture diagrams; for the
+other three, read the matching section of `references/design-rules.md` and start from its example.
+
 
 List, in plain text: the **components**; the **boundaries** that contain them (account/subscription,
 region, VPC/VNet, cluster, workspace, lakehouse, on-prem site); the **flows** between them and their kind
@@ -111,13 +128,23 @@ YAML or JSON; full schema in `references/spec-format.md`. Start from the closest
 `examples/fabric-medallion.yaml` (nested boundaries, medallion zones, orchestration band, Git/CI band),
 `examples/aws-serverless.yaml` (native stencils, event fan-out, analytics lane),
 `examples/kubernetes-app.yaml` (cluster + namespaces, control row, ops namespaces, GitOps from outside) or
-`examples/azure-web-app.yaml` (identity, edge/WAF, secrets, telemetry and CI/CD around one busy main row).
+`examples/azure-web-app.yaml` (identity, edge/WAF, secrets, telemetry and CI/CD around one busy main row),
+`examples/checkout-flowchart.yaml` (swimlanes, decisions, start/end), `examples/oauth-sequence.yaml`
+(lifelines with brand icons, calls, responses, a self-message) or `examples/orders-erd.yaml` (tables,
+keys, crow's-foot cardinality attached to the joining rows).
 
-Element types: `group` (boundary), `zone` (layer card with header/items/footer), `icon`, `box`, `text`.
+Element types: `group` (boundary), `zone` (layer card with header/items/footer), `icon`, `box`, `text`;
+for flowcharts `terminal`, `decision`, `lane`; for ER diagrams `entity`; for sequence diagrams `lifeline`
+(plus a `messages:` list).
 Edge kinds: `data`, `control`, `async`, `alert`, `telemetry`, `deploy` (one-way CI/CD), `sync` (two-way only),
 `optional` — each has its own colour/dash, and the legend is generated from the kinds you use (add your own
 with `edgeKinds:`). Edges auto-route orthogonally; set `fromSide`/`toSide`,
 `fromSlot`/`toSlot` (0.25/0.5/0.75) and `via` waypoints when you need control.
+
+Optional style, all in the spec (rules in `references/design-rules.md` → Style options): `theme: dark`,
+`sketch: true` (hand-drawn look for drafts), `animate: true` (edges flow in the SVG and draw.io), and `link` /
+`tooltip` on any element (e.g. the repo folder of a service). Use them when the user asks, or when the
+destination calls for it (dark slides, a docs site); the default light, still style suits READMEs.
 
 ### 5. Build and lint
 
@@ -125,7 +152,9 @@ with `edgeKinds:`). Edges auto-route orthogonally; set `fromSide`/`toSide`,
 python ${CLAUDE_SKILL_DIR}/scripts/archdiagram.py docs/architecture/system.yaml --out-dir docs/architecture
 ```
 
-Fix every `LINT` line before looking further — each one is something a reader would notice:
+Fix every `LINT` line before looking further — each one is something a reader would notice. Each line starts
+with a rule code (`[edges-cross]`); add `--json` to get the findings as data with a suggested `fix` each, and
+`--strict` to exit 1 without overwriting the last good output while problems remain.
 
 | Lint says | Usual fix |
 |---|---|
@@ -137,6 +166,10 @@ Fix every `LINT` line before looking further — each one is something a reader 
 | `does not fit` / `wider than the zone` | widen the element or shorten text — never shrink fonts below 10 px |
 | `run on top of each other` | give the edges different slots or a separate corridor |
 | `edges … cross at` | reroute with slots/`via`; keep it only if unavoidable, at a right angle, in open space |
+| `low-contrast` | text or a logo almost invisible on its fill: drop hard-coded fills (dark theme), or recolour the logo `simpleicons:<slug>#FFFFFF` |
+| `decision-slot` | attach edges to a diamond's corners (slot 0.5) |
+| `label-on-lifeline` | move the message label with `labelAt`, or space the lifelines further apart |
+| `message-outside-lifeline` | make the lifelines longer (`h`) |
 
 Text widths are estimated, so treat a borderline warning as "check this in the render", not gospel.
 
@@ -178,11 +211,14 @@ are never uploaded anywhere.
 | `raw.githubusercontent.com` | `icons.py` | draw.io's icon SVGs and the Microsoft Fabric icon pack (cached in `~/.cache/archdiagram`) |
 | `cdn.jsdelivr.net` | `icons.py` | Simple Icons brand logos (cached) |
 | `api.github.com` | `icons.py build-catalogs` only | list of draw.io's icon files when refreshing the catalogs |
-| `viewer.diagrams.net` | `render.py` | draw.io's viewer script, to render native AWS/Kubernetes icons to PNG; not used when draw.io Desktop is installed |
+| `viewer.diagrams.net` | `render.py` | draw.io's viewer script, to render `.drawio` files to PNG (cached in `~/.cache/archdiagram`, refreshed weekly); not used when draw.io Desktop is installed |
 | a logo URL the user approved | `icons.py fetch` | step 2b only, after the user chooses "look it up" |
+| the first three hosts above | `doctor.py` | a HEAD request each, to report whether they are reachable; skipped with `--offline` |
 
 `render.py` starts a local headless Chrome, Edge or Chromium (or draw.io Desktop) with a fixed argument
-list, never through a shell. Nothing else is executed: icon catalogs are plain JSON with readable SVG text,
+list, never through a shell. Spec values that reach the SVG or draw.io file as attributes (colours, fonts,
+numbers, links) are checked against strict formats, so a spec cannot inject markup or `javascript:` links.
+Nothing else is executed: icon catalogs are plain JSON with readable SVG text,
 and draw.io's sidebar sources are parsed as data, never run.
 
 ## Gotchas this skill already handles (don't fight them)
@@ -192,7 +228,8 @@ and draw.io's sidebar sources are parsed as data, never run.
 - Icon captions get `whiteSpace=nowrap`; otherwise draw.io wraps them to the icon's width.
 - Native stencils (AWS, Kubernetes) only render inside draw.io, so the standalone SVG shows labelled
   placeholders for them and render.py uses draw.io's own renderer for the PNG.
-- The viewer-based renderer downloads draw.io's viewer script; the diagram itself stays in a local page.
-  For confidential diagrams prefer draw.io Desktop (fully offline, picked automatically when installed).
+- The viewer-based renderer uses a cached copy of draw.io's viewer script; the diagram itself stays in a local
+  page. A blank render (the viewer not ready yet) is detected and retried. For confidential diagrams prefer
+  draw.io Desktop (fully offline, picked automatically when installed).
 - Icon catalogs are parsed statically from draw.io's sidebar sources; never execute downloaded code to
   discover icons. Refresh them with `python ${CLAUDE_SKILL_DIR}/scripts/icons.py build-catalogs`.

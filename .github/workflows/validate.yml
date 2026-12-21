@@ -43,3 +43,23 @@ jobs:
             echo "== $spec"
             python scripts/archdiagram.py "$spec" --out-dir "$RUNNER_TEMP/out"
           done
+      - name: Doctor runs
+        working-directory: skills/architecture-diagrams
+        run: python scripts/doctor.py --offline
+      - name: New diagram types lint clean; JSON findings, strict mode and unsafe links
+        working-directory: skills/architecture-diagrams
+        run: |
+          for spec in examples/checkout-flowchart.yaml examples/oauth-sequence.yaml examples/orders-erd.yaml; do
+            python scripts/archdiagram.py "$spec" --out-dir "$RUNNER_TEMP/strict" --strict
+          done
+          python scripts/archdiagram.py examples/azure-web-app.yaml --out-dir "$RUNNER_TEMP/json" --json > "$RUNNER_TEMP/az.json"
+          python -c "import json,sys; f=json.load(open(sys.argv[1]))['findings'][0]; assert f['code']=='edges-cross' and f['fix'], f" "$RUNNER_TEMP/az.json"
+          ! python scripts/archdiagram.py examples/azure-web-app.yaml --out-dir "$RUNNER_TEMP/none" --strict
+          test ! -e "$RUNNER_TEMP/none/azure-web-app.drawio"
+          printf '%s' '{"elements":[{"id":"a","type":"box","x":0,"y":0,"w":40,"h":40,"link":"javascript:alert(1)"}]}' > "$RUNNER_TEMP/bad.json"
+          ! python scripts/archdiagram.py "$RUNNER_TEMP/bad.json" --out-dir "$RUNNER_TEMP/bad"
+          printf '%s' '{"elements":[{"id":"a","type":"box","x":0,"y":0,"w":40,"h":40,"link":" java\tscript:alert(1)"}]}' > "$RUNNER_TEMP/bad2.json"
+          ! python scripts/archdiagram.py "$RUNNER_TEMP/bad2.json" --out-dir "$RUNNER_TEMP/bad"
+          printf '%s' '{"theme":{"background":"#000\"/><script>alert(1)</script>"},"elements":[]}' > "$RUNNER_TEMP/bad3.json"
+          ! python scripts/archdiagram.py "$RUNNER_TEMP/bad3.json" --out-dir "$RUNNER_TEMP/bad"
+          test ! -e "$RUNNER_TEMP/bad"

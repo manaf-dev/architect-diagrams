@@ -4,6 +4,7 @@
 
 Ask in plain words and get a clean diagram with real AWS, Azure, Google Cloud, Kubernetes, Microsoft Fabric
 and SaaS icons. You get an editable **draw.io** file plus an **SVG or PNG** ready for docs and slides.
+It also draws **flowcharts**, **sequence diagrams** and **ER diagrams** in the same style, with the same checks.
 
 Works with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, Windsurf and other agents
 that support skills.
@@ -23,6 +24,10 @@ on top of each other and arrows going everywhere. This skill gives it a method:
 - **Automatic checks.** Overlaps, lines through captions, labels on borders, crossing lines, cramped
   arrowheads and text that doesn't fit are all caught before you see the diagram.
 - **The agent looks at it.** It renders a PNG and reviews it before handing the diagram over.
+- **More than architecture.** Flowcharts with swimlanes and decisions, sequence diagrams whose participants
+  carry real product logos, and ER diagrams with every column, keys and crow's-foot cardinality.
+- **Styles when you need them.** Dark theme for slides, a hand-drawn sketch look for drafts, animated data
+  flow, and clickable components that link to code or runbooks.
 
 ## Quick start
 
@@ -109,6 +114,23 @@ To hear about new versions, use **Watch → Custom → Releases** on this repo.
 |---|---|
 | ![Kubernetes web shop with GitOps](docs/gallery/kubernetes-app.png) | ![Azure web app](docs/gallery/azure-web-app.svg) |
 
+| Sequence diagram with product logos | ER diagram with crow's-foot cardinality |
+|---|---|
+| ![OAuth sign-in sequence](docs/gallery/oauth-sequence.svg) | ![Orders database schema](docs/gallery/orders-erd.svg) |
+
+![Checkout flowchart with swimlanes and decisions](docs/gallery/checkout-flowchart.svg)
+
+**Style options.** Same example specs with one line added: `sketch: true`, `theme: dark`
+(the black Next.js logo recoloured with `simpleicons:nextdotjs#FFFFFF`) and `animate: true`.
+
+| Hand-drawn sketch | Dark theme |
+|---|---|
+| ![AWS serverless architecture in the hand-drawn sketch style](docs/gallery/aws-serverless-sketch.png) | ![OAuth sign-in sequence in the dark theme](docs/gallery/oauth-sequence-dark.svg) |
+
+Animated data flow (the edges move; still for viewers who ask for reduced motion):
+
+![Microsoft Fabric medallion platform with animated edges](docs/gallery/fabric-medallion-animated.svg)
+
 The specs behind every gallery image are in
 [`skills/architecture-diagrams/examples/`](skills/architecture-diagrams/examples/).
 
@@ -121,6 +143,12 @@ The skill triggers on any architecture-diagram request. Some examples:
 > "Diagram our data platform: Fabric notebooks, a pipeline, a Direct Lake semantic model and a Power BI report."
 >
 > "Read the Terraform in `infra/` and draw what it deploys."
+>
+> "Draw the sign-in flow as a sequence diagram: browser, our Next.js app, Auth0 and Postgres."
+>
+> "Make an ERD of the tables in `db/migrations/`."
+>
+> "Flowchart our refund process with swimlanes for customer, support and finance."
 
 In Claude Code you can also call it directly with `/architecture-diagrams:architecture-diagrams`.
 
@@ -134,12 +162,16 @@ In Claude Code you can also call it directly with `/architecture-diagrams:archit
 5. **Render and look** at a PNG, then fix what's off.
 6. **Deliver** `name.drawio` plus `name.svg` or `name.png`. The spec is kept, so later edits are quick.
 
+If something doesn't work on your machine, `python skills/architecture-diagrams/scripts/doctor.py` checks
+Python, the browser, draw.io Desktop, the icon cache and the network, and tells you how to fix each problem.
+
 You can run the scripts yourself too:
 
 ```bash
 python skills/architecture-diagrams/scripts/icons.py search "api gateway" --set aws4
 python skills/architecture-diagrams/scripts/archdiagram.py my-arch.yaml --out-dir docs/architecture
 python skills/architecture-diagrams/scripts/render.py docs/architecture/my-arch.svg preview.png
+python skills/architecture-diagrams/scripts/archdiagram.py my-arch.yaml --out-dir docs/architecture --json   # findings as data
 ```
 
 ## Requirements

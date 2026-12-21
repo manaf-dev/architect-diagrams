@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1520" height="600" viewBox="0 0 1520 600" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif">
+<title>Orders schema</title><defs>
+<marker id="m_data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E293B"/></marker>
+<marker id="m_control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+<marker id="m_alert" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+<marker id="m_sync" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="m_deploy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="m_telemetry" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0891B2"/></marker>
+<marker id="m_async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+<marker id="m_optional" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+<marker id="m_return" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#64748B" stroke-width="1.5"/></marker>
+<marker id="m_relation" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="er_relation_one" viewBox="0 0 20 20" refX="20" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><g stroke-width="1.5"><path d="M12,3 V17 M16,3 V17" stroke="#475569"/></g></marker>
+<marker id="er_relation_one-or-many" viewBox="0 0 20 20" refX="20" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><g stroke-width="1.5"><path d="M20,3 L8,10 L20,17 M5,3 V17" fill="none" stroke="#475569"/></g></marker>
+<marker id="er_relation_zero-or-many" viewBox="0 0 20 20" refX="20" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><g stroke-width="1.5"><path d="M20,3 L8,10 L20,17" fill="none" stroke="#475569"/><circle cx="4" cy="10" r="3.5" fill="#FFFFFF" stroke="#475569"/></g></marker>
+</defs>
+<rect width="1520" height="600" fill="#FFFFFF"/>
+<text x="40.0" y="44.0" text-anchor="start" font-size="22" font-weight="700" fill="#1E293B">Orders schema</text>
+<text x="40.0" y="69.5" text-anchor="start" font-size="13" font-weight="400" fill="#64748B">PostgreSQL · PK / FK / UK marked · crow&#x27;s-foot cardinality</text>
+<rect x="80" y="128" width="240" height="126" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+<path d="M80,160 V134 Q80,128 86,128 H314 Q320,128 320,134 V160 Z" fill="#EEF2F7" stroke="#475569" stroke-width="1.5"/>
+<text x="200.0" y="148.0" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">customer</text>
+<text x="88" y="174.5" font-size="9" font-weight="700" fill="#B45309" font-family="Consolas, Menlo, monospace">PK</text>
+<text x="116" y="175.0" font-size="11" font-weight="700" fill="#1E293B">id</text>
+<text x="312" y="175.0" text-anchor="end" font-size="10" fill="#64748B" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="88" y="196.5" font-size="9" font-weight="700" fill="#2563EB" font-family="Consolas, Menlo, monospace">UK</text>
+<text x="116" y="197.0" font-size="11" font-weight="400" fill="#1E293B">email</text>
+<text x="312" y="197.0" text-anchor="end" font-size="10" fill="#64748B" font-family="Consolas, Menlo, monospace">text</text>
+<text x="116" y="219.0" font-size="11" font-weight="400" fill="#1E293B">name</text>
+<text x="312" y="219.0" text-anchor="end" font-size="10" fill="#64748B" font-family="Consolas, Menlo, monospace">text</text>
+<text x="116" y="241.0" font-size="11" font-weight="400" fill="#1E293B">created_at</text>
+<text x="312" y="241.0" text-anchor="end" font-size="10" fill="#64748B" font-family="Consolas, Menlo, monospace">timestamptz</text>
+<rect x="480" y="128" width="256" height="148" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+<path d="M480,160 V134 Q480,128 486,128 H730 Q736,128 736,134 V160 Z" fill="#EEF2F7" stroke="#475569" stroke-width="1.5"/>
+<text x="608.0" y="148.0" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">orders</text>
+<text x="488" y="174.5" font-size="9" font-weight="700" fill="#B45309" font-family="Consolas, Menlo, monospace">PK</text>
+<text x="516" y="175.0" font-size="11" font-weight="700" fill="#1E293B">id</text>
+<text x="728" y="175.0" text-anchor="end" font-size="10" fill="#64748B" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="488" y="196.5" font-size="9" font-weight="700" fill="#2563EB" font-family="Consolas, Menlo, monospace">FK</text>
+<text x="516" y="197.0" font-size="11" font-weight="400" fill="#1E293B">customer_id</text>
+<text x="728" y="197.0" text-anchor="end" font-size="10" fill="#64748B" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="516" y="219.0" font-size="11" font-weight="400" fill="#1E293B">status</text>
+<text x="728" y="219.0" text-anchor="end" font-size="10" fill="#64748B" font-family="Consolas, Menlo, monospace">order_status</text>
+<text x="516" y="241.0" font-size="11" font-weight="400" fill="#1E293B">total_cents</text>
+<text x="728" y="241.0" text-anchor="end" font-size="10" fill="#64748B" font-family="Consolas, Menlo, monospace">int</text>
+<text x="516" y="263.0" font-size="11" font-weight="400" fill="#1E293B">placed_at</text>
+<text x="728" y="263.0" text-anchor="end" font-size="10" fill="#64748B" font-family="Consolas, Menlo, monospace">timestamptz</text>
+<rect x="880" y="128" width="256" height="148" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+<path d="M880,160 V134 Q880,128 886,128 H1130 Q1136,128 1136,134 V160 Z" fill="#EEF2F7" stroke="#475569" stroke-width="1.5"/>
+<text x="1008.0" y="148.0" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">order_item</text>
+<text x="888" y="174.5" font-size="9" font-weight="700" fill="#B45309" font-family="Consolas, Menlo, monospace">PK</text>
+<text x="916" y="175.0" font-size="11" font-weight="700" fill="#1E293B">id</text>
+<text x="1128" y="175.0" text-anchor="end" font-size="10" fill="#64748B" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="888" y="196.5" font-size="9" font-weight="700" fill="#2563EB" font-family="Consolas, Menlo, monospace">FK</text>
+<text x="916" y="197.0" font-size="11" font-weight="400" fill="#1E293B">order_id</text>
+<text x="1128" y="197.0" text-anchor="end" font-size="10" fill="#64748B" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="888" y="218.5" font-size="9" font-weight="700" fill="#2563EB" font-family="Consolas, Menlo, monospace">FK</text>
+<text x="916" y="219.0" font-size="11" font-weight="400" fill="#1E293B">product_id</text>
+<text x="1128" y="219.0" text-anchor="end" font-size="10" fill="#64748B" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="916" y="241.0" font-size="11" font-weight="400" fill="#1E293B">quantity</text>
+<text x="1128" y="241.0" text-anchor="end" font-size="10" fill="#64748B" font-family="Consolas, Menlo, monospace">int</text>
+<text x="916" y="263.0" font-size="11" font-weight="400" fill="#1E293B">unit_cents</text>
+<text x="1128" y="263.0" text-anchor="end" font-size="10" fill="#64748B" font-family="Consolas, Menlo, monospace">int</text>
+<rect x="1240" y="128" width="224" height="126" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+<path d="M1240,160 V134 Q1240,128 1246,128 H1458 Q1464,128 1464,134 V160 Z" fill="#EEF2F7" stroke="#475569" stroke-width="1.5"/>
+<text x="1352.0" y="148.0" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">product</text>
+<text x="1248" y="174.5" font-size="9" font-weight="700" fill="#B45309" font-family="Consolas, Menlo, monospace">PK</text>
+<text x="1276" y="175.0" font-size="11" font-weight="700" fill="#1E293B">id</text>
+<text x="1456" y="175.0" text-anchor="end" font-size="10" fill="#64748B" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="1248" y="196.5" font-size="9" font-weight="700" fill="#2563EB" font-family="Consolas, Menlo, monospace">UK</text>
+<text x="1276" y="197.0" font-size="11" font-weight="400" fill="#1E293B">sku</text>
+<text x="1456" y="197.0" text-anchor="end" font-size="10" fill="#64748B" font-family="Consolas, Menlo, monospace">text</text>
+<text x="1276" y="219.0" font-size="11" font-weight="400" fill="#1E293B">name</text>
+<text x="1456" y="219.0" text-anchor="end" font-size="10" fill="#64748B" font-family="Consolas, Menlo, monospace">text</text>
+<text x="1276" y="241.0" font-size="11" font-weight="400" fill="#1E293B">price_cents</text>
+<text x="1456" y="241.0" text-anchor="end" font-size="10" fill="#64748B" font-family="Consolas, Menlo, monospace">int</text>
+<rect x="480" y="400" width="256" height="148" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+<path d="M480,432 V406 Q480,400 486,400 H730 Q736,400 736,406 V432 Z" fill="#EEF2F7" stroke="#475569" stroke-width="1.5"/>
+<text x="608.0" y="420.0" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B">payment</text>
+<text x="488" y="446.5" font-size="9" font-weight="700" fill="#B45309" font-family="Consolas, Menlo, monospace">PK</text>
+<text x="516" y="447.0" font-size="11" font-weight="700" fill="#1E293B">id</text>
+<text x="728" y="447.0" text-anchor="end" font-size="10" fill="#64748B" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="488" y="468.5" font-size="9" font-weight="700" fill="#2563EB" font-family="Consolas, Menlo, monospace">FK</text>
+<text x="516" y="469.0" font-size="11" font-weight="400" fill="#1E293B">order_id</text>
+<text x="728" y="469.0" text-anchor="end" font-size="10" fill="#64748B" font-family="Consolas, Menlo, monospace">uuid</text>
+<text x="516" y="491.0" font-size="11" font-weight="400" fill="#1E293B">provider</text>
+<text x="728" y="491.0" text-anchor="end" font-size="10" fill="#64748B" font-family="Consolas, Menlo, monospace">text</text>
+<text x="516" y="513.0" font-size="11" font-weight="400" fill="#1E293B">status</text>
+<text x="728" y="513.0" text-anchor="end" font-size="10" fill="#64748B" font-family="Consolas, Menlo, monospace">payment_status</text>
+<text x="516" y="535.0" font-size="11" font-weight="400" fill="#1E293B">amount_cents</text>
+<text x="728" y="535.0" text-anchor="end" font-size="10" fill="#64748B" font-family="Consolas, Menlo, monospace">int</text>
+<polyline points="320,171.0 400,171.0 400,193.0 480,193.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#er_relation_zero-or-many)" marker-start="url(#er_relation_one)"/>
+<rect x="340.4" y="153.0" width="39.2" height="14.0" fill="#FFFFFF" fill-opacity="0.92" rx="3"/>
+<text x="360.0" y="164.0" text-anchor="middle" font-size="10" font-weight="400" fill="#475569">places</text>
+<polyline points="736,171.0 808,171.0 808,193.0 880,193.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#er_relation_one-or-many)" marker-start="url(#er_relation_one)"/>
+<rect x="747.2" y="153.0" width="49.6" height="14.0" fill="#FFFFFF" fill-opacity="0.92" rx="3"/>
+<text x="772.0" y="164.0" text-anchor="middle" font-size="10" font-weight="400" fill="#475569">contains</text>
+<polyline points="1240,171.0 1184,171.0 1184,215.0 1136,215.0" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#er_relation_zero-or-many)" marker-start="url(#er_relation_one)"/>
+<polyline points="608.0,276 608.0,400" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#er_relation_zero-or-many)" marker-start="url(#er_relation_one)"/>
+<rect x="612.0" y="331.0" width="44.4" height="14.0" fill="#FFFFFF" fill-opacity="0.92" rx="3"/>
+<text x="634.2" y="342.0" text-anchor="middle" font-size="10" font-weight="400" fill="#475569">paid by</text>
+</svg>

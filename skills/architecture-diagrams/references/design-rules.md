@@ -70,3 +70,54 @@ find any detail in ten.
 - A legend whenever more than one edge kind appears. It is `34 + 18 x kinds` px tall and ~220–320 px wide;
   reserve that space (bottom-left by default) when planning the grid.
 - A credits line when an icon pack's licence asks for attribution.
+
+## Style options
+
+- `theme: dark` for slides and dark-mode docs. Leave `fill`/`color` unset on groups, boxes and zones so the
+  theme can pick them; hard-coded light fills stay light and lint reports `low-contrast`. Black brand logos
+  (GitHub, Next.js, Vercel) vanish on dark: recolour them with `simpleicons:<slug>#FFFFFF`.
+- `sketch: true` for drafts and proposals: a hand-drawn line style says "this is a sketch, not the final
+  design". Don't use it for reference documentation.
+- `animate: true` makes edges flow in the SVG and in draw.io. Animated lines are drawn dashed, so they no
+  longer tell solid and dashed kinds apart: use it on architecture data flows for slides and docs sites,
+  never on sequence diagrams (calls vs responses) or ER diagrams. PNG renders show a still frame.
+- `link` / `tooltip` on any element make the SVG and draw.io file clickable (a repo folder, a runbook, a
+  dashboard). GitHub shows README images without links, so say where the clickable version lives.
+
+# Design rules for flowcharts, sequence and ER diagrams
+
+The same grid, lint and render-and-look loop apply. What changes is the reading direction.
+
+## Flowcharts
+
+- **Shapes have one meaning each:** `terminal` (pill) for start and end, `box` for a step, `decision`
+  (diamond) for a yes/no question. Phrase decisions as questions ("Paid?") and label both outgoing edges.
+- **Swimlanes for "who does it".** One `lane` per actor or system, stacked top to bottom, sharing borders
+  (each lane's `y` = previous `y + h`). Lane titles are 1–2 words.
+- **Happy path first.** Keep the main path moving left to right; send exceptions up or down to their own
+  terminal rather than looping back across the chart. Loops back are fine when short and drawn with `via`.
+- Edges leave a diamond only from its corners (slot 0.5); lint reports `decision-slot` otherwise.
+- Size: steps 144–176 × 48–56, decisions 112–128 × 80–88, lanes 160–200 px tall.
+
+## Sequence diagrams
+
+- Participants left to right in the order they first act; the caller who starts it all is leftmost.
+- Give a participant its product icon (`icon:` on the lifeline) when it is a real product; plain text
+  for "Browser", "User" and your own services.
+- `call` = solid arrow, `return` = dashed open arrow, `async` = fire-and-forget. Show returns only when they
+  carry something worth naming (a token, a redirect, an error).
+- 8–14 messages per diagram. Longer flows: split into phases (one diagram each) rather than shrinking the gap.
+- A message that skips a lifeline gets its label moved off that lifeline with `labelAt`; lint reports
+  `label-on-lifeline`. Lifelines 280–340 px apart leave room for 3–5 word labels.
+- Make lifelines long enough for every message (lint: `message-outside-lifeline`).
+
+## ER diagrams
+
+- One `entity` per table, with **every** column and its type; mark keys (`PK`, `FK`, `UK`). The entity's
+  height follows from its columns, so only `x`, `y` and `w` are needed.
+- Connect the key rows that join (`fromRow` on the referenced key, `toRow` on the foreign key) and give
+  every relationship a `cardinality: [from-end, to-end]`: `one`, `zero-or-one`, `many`, `one-or-many`,
+  `zero-or-many`.
+- Place the central table in the middle and its children to the right or below; group tables of one domain
+  together. Label a relationship only when its name adds something ("places", "paid by").
+- Entities 220–260 px wide with 120–160 px gutters, so cardinality marks and labels have room.
